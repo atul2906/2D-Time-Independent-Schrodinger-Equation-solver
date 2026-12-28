@@ -33,13 +33,12 @@ where:
 
 1. **Grid Discretization:** The continuous 2D domain (defaulting to $[-1\,\mathrm{nm}, 1\,\mathrm{nm}] \times [-1\,\mathrm{nm}, 1\,\mathrm{nm}]$, a $2\,\mathrm{nm} \times 2\,\mathrm{nm}$ box) is mapped onto an $N \times N$ uniform spatial mesh with step size $\Delta x = \Delta y$.
 2. **2D Sparse Laplacian:** The 1D second-derivative finite-difference matrix $D_{1D}$ ($N \times N$ tridiagonal) is lifted to 2D via the Kronecker sum:
-
    $$
    \nabla^2_{2D} = D_{1D} \otimes I_N + I_N \otimes D_{1D}
    $$
 
    producing a sparse $N^2 \times N^2$ matrix that supports both **Dirichlet (hard-wall)** and **periodic (wrap-around)** boundary conditions.
-3. **Eigenvalue Solver:** Combining the kinetic operator with the diagonal potential matrix forms the discrete Hamiltonian $\hat{H}$. The lowest $k$ bound eigenstates are computed via `scipy.sparse.linalg.eigsh` (Implicitly Restarted Lanczos Method) acting on a flattened $N^2 \times 1$ state vector.
+4. **Eigenvalue Solver:** Combining the kinetic operator with the diagonal potential matrix forms the discrete Hamiltonian $\hat{H}$. The lowest $k$ bound eigenstates are computed via `scipy.sparse.linalg.eigsh` (Implicitly Restarted Lanczos Method) acting on a flattened $N^2 \times 1$ state vector.
 
 ---
 
