@@ -23,7 +23,7 @@ def test_harm_osc_deg():
     omega=np.sqrt(k/sim.me)
     hw=sim.h_bar*omega/sim.ev
     exp=np.array([1*hw,2*hw,2*hw,3*hw,3*hw,3*hw])
-    assert np.allclose(energies,exp,rtol=0.015)
+    assert np.allclose(energies,exp,atol=0.015)
 def test_periodic():
     sim=TISE_solver(num_states=3, potential="0", num_steps=50, periodic=True)
     energies,_=sim.solver()
